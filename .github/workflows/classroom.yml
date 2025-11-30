@@ -1,0 +1,153 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: 'Test 2: CH06PE23 Test'
+      id: test-2-ch06pe23-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: 'Test 2: CH06PE23 Test'
+        setup-command: javac CH06PE23.java
+        command: java CH06PE23
+        input: 1 3 5 7 9 11 -1
+        expected-output: The sum is 36.
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: 'Test 3: CH06PE25 Test 1'
+      id: test-3-ch06pe25-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: 'Test 3: CH06PE25 Test 1'
+        setup-command: javac CH06PE25.java
+        command: java CH06PE25
+        input: |-
+          the
+          quick
+          brown
+          fox
+          jumps
+          over
+          the
+          lazy
+          dog
+          end
+        expected-output: The sentence is the quick brown fox jumps over the lazy dog
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: 'Test 4: CH06PE25 Test 2'
+      id: test-4-ch06pe25-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: 'Test 4: CH06PE25 Test 2'
+        setup-command: javac CH06PE25.java
+        command: java CH06PE25
+        input: |-
+          if
+          you
+          are
+          happy
+          and
+          you
+          know
+          it
+          clap
+          your
+          hands
+          end
+        expected-output: The sentence is if you are happy and you know it clap your
+          hands
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: 'Test 5: CH06PE28 Test 1'
+      id: test-5-ch06pe28-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: 'Test 5: CH06PE28 Test 1'
+        setup-command: javac CH06PE28.java
+        command: java CH06PE28
+        input: |-
+          1
+          3
+          5
+          7
+          9
+          11
+          0
+        expected-output: '36'
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: 'Test 6: CH06PE28 Test 2'
+      id: test-6-ch06pe28-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: 'Test 6: CH06PE28 Test 2'
+        setup-command: javac CH06PE28.java
+        command: java CH06PE28
+        input: |-
+          1
+          3
+          5
+          7
+          9
+          11
+          0
+        expected-output: '36'
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: 'Test 1: CH06PE22 Test'
+      id: test-1-ch06pe22-test
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: 'Test 1: CH06PE22 Test'
+        setup-command: javac CH06PE22.java
+        command: java CH06PE22
+        input: |-
+          5
+          2
+          18
+          4
+          16
+          6
+          14
+          8
+          12
+          10
+          20
+        expected-output: |-
+          18
+          16
+          6
+          14
+          8
+          12
+          10
+        comparison-method: contains
+        timeout: 2
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-2-CH06PE23-TEST_RESULTS: "${{steps.test-2-ch06pe23-test.outputs.result}}"
+        TEST-3-CH06PE25-TEST-1_RESULTS: "${{steps.test-3-ch06pe25-test-1.outputs.result}}"
+        TEST-4-CH06PE25-TEST-2_RESULTS: "${{steps.test-4-ch06pe25-test-2.outputs.result}}"
+        TEST-5-CH06PE28-TEST-1_RESULTS: "${{steps.test-5-ch06pe28-test-1.outputs.result}}"
+        TEST-6-CH06PE28-TEST-2_RESULTS: "${{steps.test-6-ch06pe28-test-2.outputs.result}}"
+        TEST-1-CH06PE22-TEST_RESULTS: "${{steps.test-1-ch06pe22-test.outputs.result}}"
+      with:
+        runners: test-2-ch06pe23-test,test-3-ch06pe25-test-1,test-4-ch06pe25-test-2,test-5-ch06pe28-test-1,test-6-ch06pe28-test-2,test-1-ch06pe22-test
